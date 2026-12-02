@@ -1,8 +1,13 @@
+@php
+    $isAbout = $activeAbout ?? false;
+    $base    = $isAbout ? 1 : 2; // di /about-me: h1 > h2 > h3, di home: h2 > h3 > h4
+@endphp
+
 <div data-about
-     data-open="false"
+     data-open="{{ $isAbout ? 'true' : 'false' }}"
      data-home-title="{{ config('metadata.title') }}"
      data-about-title="{{ $section_data['page_title'] ?? '' }}"
-     inert
+     @unless ($isAbout) inert @endunless
      class="group/about pointer-events-none fixed inset-0 z-(--z-panel) data-[open=true]:pointer-events-auto">
     <div data-about-backdrop class="absolute inset-0 bg-brand-900/60 opacity-0 transition-opacity duration-(--duration-slow) ease-smooth group-data-[open=true]/about:opacity-100"></div>
 
@@ -11,7 +16,7 @@
          data-full="false"
          role="dialog"
          aria-modal="true"
-         aria-label="{{ $section_data['label'] ?? 'About' }}"
+         aria-labelledby="aboutHeading"
          tabindex="-1"
          class="panel absolute inset-x-0 bottom-0 top-[clamp(3rem,9svh,6rem)] flex translate-y-full flex-col overflow-hidden outline-none transition-[translate,top,border-radius] duration-(--duration-slow) ease-smooth group-data-[open=true]/about:translate-y-0 data-[full=true]:top-0 data-[full=true]:rounded-t-none">
         <div class="flex shrink-0 items-center justify-between border-b border-panel-line px-gutter py-5">
@@ -21,9 +26,9 @@
 
         <div data-about-scroll class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <div class="mx-auto max-w-site px-gutter pb-section pt-8">
-                <h2 id="aboutHeading" class="max-w-[20ch] font-display text-4xl font-extrabold">
+                <h{{ $base }} id="aboutHeading" class="max-w-[20ch] font-display text-4xl font-extrabold">
                     {{ $section_data['headline'] ?? '' }}
-                </h2>
+                </h{{ $base }}>
 
                 <div class="mt-section grid gap-12 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-16">
                     <figure class="sm:sticky sm:top-6 sm:self-start">
@@ -33,7 +38,8 @@
                                      alt="{{ $section_data['photo_alt'] ?? ('Portrait of ' . ($section_data['name'] ?? '')) }}"
                                      width="900"
                                      height="1200"
-                                     loading="lazy"
+                                     loading="{{ $isAbout ? 'eager' : 'lazy' }}"
+                                     @if ($isAbout) fetchpriority="high" @endif
                                      decoding="async"
                                      class="size-full object-cover object-top">
                             @else
@@ -63,16 +69,16 @@
                 </div>
 
                 <div class="mt-section grid gap-8 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-16">
-                    <h3 class="label text-panel-foreground/70">({{ $section_data['services_label'] ?? 'What I do' }})</h3>
+                    <h{{ $base + 1 }} class="label text-panel-foreground/70">({{ $section_data['services_label'] ?? 'What I do' }})</h{{ $base + 1 }}>
 
                     <ol>
                         @foreach ($section_data['services'] ?? [] as $service)
                             <li class="group grid gap-2 border-t border-panel-line py-8 last:border-b sm:grid-cols-[4rem_1fr] sm:gap-6">
                                 <span aria-hidden="true" class="label text-panel-foreground/70">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                 <div>
-                                    <h4 class="font-display text-2xl font-extrabold transition-transform duration-(--duration-base) ease-smooth group-hover:translate-x-3">
+                                    <h{{ $base + 2 }} class="font-display text-2xl font-extrabold transition-transform duration-(--duration-base) ease-smooth group-hover:translate-x-3">
                                         {{ $service['title'] }}
-                                    </h4>
+                                    </h{{ $base + 2 }}>
                                     <p class="mt-3 max-w-prose text-base text-panel-foreground/70">{{ $service['text'] }}</p>
                                 </div>
                             </li>
@@ -82,7 +88,7 @@
 
                 <div class="mt-section grid gap-12 sm:grid-cols-2 sm:gap-16">
                     <div>
-                        <h3 class="label text-panel-foreground/70">({{ $section_data['stack_label'] ?? 'Stack' }})</h3>
+                        <h{{ $base + 1 }} class="label text-panel-foreground/70">({{ $section_data['stack_label'] ?? 'Stack' }})</h{{ $base + 1 }}>
                         <ul class="mt-6 flex flex-wrap gap-2">
                             @foreach ($section_data['stack'] ?? [] as $item)
                                 <li class="chip">{{ $item }}</li>
@@ -91,7 +97,7 @@
                     </div>
 
                     <div>
-                        <h3 class="label text-panel-foreground/70">({{ $section_data['experience_label'] ?? 'Experience' }})</h3>
+                        <h{{ $base + 1 }} class="label text-panel-foreground/70">({{ $section_data['experience_label'] ?? 'Experience' }})</h{{ $base + 1 }}>
                         <ul class="mt-6">
                             @foreach ($section_data['experience'] ?? [] as $item)
                                 <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-panel-line py-5 last:border-b">
