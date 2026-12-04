@@ -8,6 +8,17 @@ const syncLock = () => {
     document.documentElement.classList.toggle('overflow-hidden', anyOpen);
 };
 
+const bindScrollState = (scroller, panel) => {
+    scroller.addEventListener(
+        'scroll',
+        () => {
+            if (scroller.scrollTop > 24) panel.dataset.full = 'true';
+            else if (scroller.scrollTop < 4) panel.dataset.full = 'false';
+        },
+        { passive: true },
+    );
+};
+
 const initPortfolio = () => {
     const section = document.querySelector('[data-portfolio]');
     const track = section?.querySelector('[data-portfolio-track]');
@@ -160,7 +171,29 @@ const initDetail = () => {
     const counter = root.querySelector('[data-detail-counter]');
     const items = [...root.querySelectorAll('[data-detail-item]')];
     const slugs = items.map((item) => item.dataset.detailItem);
+    const landing = root.dataset.landing === 'true';
+    const total = Number(root.dataset.total) || items.length;
     const homeTitle = root.dataset.homeTitle || document.title;
+
+    bindScrollState(scroller, panel);
+
+    if (landing) {
+        const leave = () => window.location.assign('/');
+
+        document.addEventListener('click', (event) => {
+            if (event.target.closest('[data-lightbox]')) return;
+            if (event.target.closest('[data-detail-backdrop]')) leave();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !lightboxOpen()) leave();
+        });
+
+        syncLock();
+        panel.focus({ preventScroll: true });
+        return;
+    }
+
     let index = -1;
     let trigger = null;
 
@@ -173,7 +206,8 @@ const initDetail = () => {
         items.forEach((item, i) => {
             item.hidden = i !== index;
         });
-        counter.textContent = `(Project ${pad(index + 1)} / ${pad(items.length)})`;
+        const position = Number(items[index].dataset.detailPosition) || index + 1;
+        counter.textContent = `(Project ${pad(position)} / ${pad(total)})`;
         panel.dataset.full = 'false';
         scroller.scrollTop = 0;
         document.title = items[index].dataset.detailTitle || homeTitle;
@@ -220,15 +254,6 @@ const initDetail = () => {
         history.replaceState({ project: slug, pushed: history.state?.pushed === true }, '', projectPath(slug));
     };
 
-    scroller.addEventListener(
-        'scroll',
-        () => {
-            if (scroller.scrollTop > 24) panel.dataset.full = 'true';
-            else if (scroller.scrollTop < 4) panel.dataset.full = 'false';
-        },
-        { passive: true },
-    );
-
     document.addEventListener('click', (event) => {
         if (event.target.closest('[data-lightbox]')) return;
 
@@ -261,13 +286,9 @@ const initDetail = () => {
         }
     });
 
-    const fromPath = slugFromPath();
     const fromHash = window.location.hash.slice(1);
 
-    if (fromPath && slugs.includes(fromPath)) {
-        history.replaceState({ project: fromPath, pushed: false }, '', projectPath(fromPath));
-        reveal(fromPath);
-    } else if (slugs.includes(fromHash)) {
+    if (slugs.includes(fromHash)) {
         history.replaceState({ project: fromHash, pushed: false }, '', projectPath(fromHash));
         reveal(fromHash);
     }
@@ -349,20 +370,44 @@ const isAboutPath = () => slugFromPath() === ABOUT_SLUG;
 
 const initAbout = () => {
     const root = document.querySelector('[data-about]');
-    const button = document.getElementById('aboutBtn');
-    if (!root || !button) return;
+    if (!root) return;
 
+    const button = document.getElementById('aboutBtn');
     const panel = root.querySelector('[data-about-panel]');
     const scroller = root.querySelector('[data-about-scroll]');
+    const landing = root.dataset.landing === 'true';
     const homeTitle = root.dataset.homeTitle || document.title;
     const aboutTitle = root.dataset.aboutTitle || homeTitle;
+
+    bindScrollState(scroller, panel);
+
+    if (landing) {
+        const leave = () => window.location.assign('/');
+
+        root.addEventListener('click', (event) => {
+            if (event.target.closest('[data-about-close]') || event.target.closest('[data-about-backdrop]')) leave();
+        });
+
+        button?.addEventListener('click', (event) => {
+            event.preventDefault();
+            leave();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') leave();
+        });
+
+        syncLock();
+        panel.focus({ preventScroll: true });
+        return;
+    }
 
     const reveal = () => {
         root.inert = false;
         root.dataset.open = 'true';
         panel.dataset.full = 'false';
         scroller.scrollTop = 0;
-        button.setAttribute('aria-expanded', 'true');
+        button?.setAttribute('aria-expanded', 'true');
         document.title = aboutTitle;
         syncLock();
         panel.focus({ preventScroll: true });
@@ -372,10 +417,10 @@ const initAbout = () => {
         if (root.dataset.open !== 'true') return;
         root.dataset.open = 'false';
         root.inert = true;
-        button.setAttribute('aria-expanded', 'false');
+        button?.setAttribute('aria-expanded', 'false');
         document.title = homeTitle;
         syncLock();
-        button.focus({ preventScroll: true });
+        button?.focus({ preventScroll: true });
     };
 
     const open = () => {
@@ -393,9 +438,9 @@ const initAbout = () => {
         }
     };
 
-    button.setAttribute('aria-expanded', 'false');
+    button?.setAttribute('aria-expanded', 'false');
 
-    button.addEventListener('click', (event) => {
+    button?.addEventListener('click', (event) => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (root.dataset.open === 'true') close();
@@ -418,16 +463,7 @@ const initAbout = () => {
         }
     });
 
-    scroller.addEventListener(
-        'scroll',
-        () => {
-            if (scroller.scrollTop > 24) panel.dataset.full = 'true';
-            else if (scroller.scrollTop < 4) panel.dataset.full = 'false';
-        },
-        { passive: true },
-    );
-
-    if (isAboutPath() || window.location.hash === '#about') {
+    if (window.location.hash === '#about') {
         history.replaceState({ about: true, pushed: false }, '', aboutPath);
         reveal();
     }

@@ -88,7 +88,12 @@ class MainController extends Controller
 
     private function projectTitle(array $project): string
     {
-        return "{$project['title']} — {$project['project_type']} | " . config('metadata.author');
+        return $project['seo_title'] ?? "{$project['title']} — {$project['project_type']} in {$project['location']}";
+    }
+
+    private function projectDescription(array $project): string
+    {
+        return $project['seo_description'] ?? $this->excerpt("{$project['project_type']} in {$project['location']}, Bali. {$project['overview']}");
     }
 
     private function aboutTitle(): string
@@ -171,11 +176,11 @@ class MainController extends Controller
         $keywords = implode(', ', [
             $project['title'],
             $project['project_type'],
-            "web developer {$place}",
+            $place,
             $project['stack'],
         ]);
 
-        $description = $this->excerpt("{$project['project_type']} in {$place}. {$project['overview']}");
+        $description = $this->projectDescription($project);
 
         return [
             'title'       => $title,
@@ -183,7 +188,7 @@ class MainController extends Controller
             'keywords'    => $keywords,
             'canonical'   => $url,
             'image'       => $image,
-            'image_alt'   => "{$project['title']} website, designed and developed by " . config('metadata.author'),
+            'image_alt'   => "{$project['title']} — {$project['project_type']} in {$place}",
             'schema'      => [
                 '@context' => 'https://schema.org',
                 '@graph'   => [

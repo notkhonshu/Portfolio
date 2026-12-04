@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'clear_cache_key' => env('CLEAR_CACHE_KEY'),
+
 ];

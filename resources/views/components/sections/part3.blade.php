@@ -1,10 +1,11 @@
 @php
-    $isAbout = $activeAbout ?? false;
-    $base    = $isAbout ? 1 : 2; // di /about-me: h1 > h2 > h3, di home: h2 > h3 > h4
+    $isAbout = (bool) ($activeAbout ?? false);
+    $base    = $isAbout ? 1 : 2;
 @endphp
 
 <div data-about
      data-open="{{ $isAbout ? 'true' : 'false' }}"
+     data-landing="{{ $isAbout ? 'true' : 'false' }}"
      data-home-title="{{ config('metadata.title') }}"
      data-about-title="{{ $section_data['page_title'] ?? '' }}"
      @unless ($isAbout) inert @endunless

@@ -19,6 +19,8 @@ return [
             ],
             'overview' => 'A wellness-focused website designed to showcase Atman Spa’s holistic treatments, authentic Balinese healing traditions, and premium spa experiences. The website aims to create a calming digital presence while making it easy for visitors to explore treatments and discover wellness services.',
             'result' => 'The main challenge was translating the spa’s calming atmosphere and holistic identity into a digital experience. The development focused on elegant layouts, soothing visual elements, intuitive navigation, and well-organized treatment information. The result is a refined and responsive website that communicates the brand’s wellness philosophy while providing visitors with a seamless browsing experience.',
+            'seo_title' => 'Atman Spa Bali — Spa & Wellness Website in Ubud & Kerobokan',
+            'seo_description' => 'Spa & wellness website for Atman Spa Bali in Ubud and Kerobokan, designed and built with WordPress and Elementor to showcase its treatments.',
         ],
         [
             'title' => 'Purana Boutique Resort',
@@ -37,6 +39,8 @@ return [
             ],
             'overview' => 'A hospitality website created to present Purana Boutique Resort’s unique accommodation, private villas, and authentic Balinese hospitality in Ubud. The website aims to inspire potential guests through its tranquil atmosphere, distinctive property features, and curated stay experiences.',
             'result' => 'The challenge was to capture the resort’s intimate character, natural surroundings, and traditional Balinese elements through a modern digital interface. The approach involved creating an elegant visual layout, immersive imagery, clear accommodation sections, and accessible booking information. The result is a responsive website that highlights the resort’s unique identity and helps visitors explore its offerings with ease.',
+            'seo_title' => 'Purana Boutique Resort — Boutique Resort Website in Ubud',
+            'seo_description' => 'Boutique resort website for Purana Boutique Resort in Ubud, designed and built with WordPress and Elementor to present its private villas and stays.',    
         ],
         [
             'title' => 'Pelangi Experience',
@@ -55,6 +59,8 @@ return [
             ],
             'overview' => 'A hospitality website designed to showcase Pelangi Bali Hotel’s beachfront location, accommodation, and relaxing stay experiences in Seminyak. Its purpose is to strengthen the hotel’s online presence and provide visitors with an engaging introduction to its facilities and services.',
             'result' => 'The main challenge was presenting the hotel’s beachfront appeal and hospitality offerings through an engaging and easy-to-navigate website. The development focused on a clean visual structure, attractive imagery, responsive layouts, and clear content presentation. The result is a modern digital platform that reflects the hotel’s welcoming atmosphere and makes essential information easily accessible across devices.',
+            'seo_title' => 'Pelangi Experience — Beachfront Hotel Website in Seminyak',
+            'seo_description' => 'Hotel website for Pelangi Bali Hotel in Seminyak, designed and built with WordPress and Elementor to introduce its beachfront location and accommodation.',
         ],
         [
             'title' => 'Tlaga Spa',
@@ -73,6 +79,8 @@ return [
             ],
             'overview' => 'A spa website developed to introduce Tlaga Spa’s premium wellness treatments, private spa experiences, and carefully curated relaxation packages in Bali. The website aims to showcase its treatment offerings and encourage visitors to discover and book personalized spa experiences.',
             'result' => 'The challenge was organizing a wide range of treatments and spa packages while maintaining a relaxing and luxurious visual identity. The approach focused on structured service categories, elegant layouts, clear treatment descriptions, and accessible booking features. The result is a user-friendly and responsive website that presents the spa’s offerings effectively and simplifies the visitor journey from discovery to booking.',
+            'seo_title' => 'Tlaga Spa — Spa & Wellness Website in Singapadu, Bali',
+            'seo_description' => 'Spa website for Tlaga Spa by Tlaga Singha Bali in Singapadu, designed and built with WordPress and Elementor to present treatments and spa packages.',
         ],
         [
             'title' => 'Bali Guides Adventure',
@@ -91,6 +99,8 @@ return [
             ],
             'overview' => 'A travel and adventure platform designed to showcase Bali’s destinations, exciting activities, guided tours, and customizable travel packages. The website serves as a digital gateway for travelers to discover local experiences and plan memorable adventures across Bali and its surrounding islands.',
             'result' => 'The main challenge was presenting diverse travel packages, destinations, and activities in a structured way without overwhelming visitors with information. The development approach focused on intuitive categorization, engaging destination imagery, clear package details, and responsive layouts. The result is an informative and accessible travel platform that makes exploring activities, comparing experiences, and discovering destinations easier for potential travelers.',
+            'seo_title' => 'Bali Guides Adventure — Travel & Tour Website in Bali',
+            'seo_description' => 'Travel and tour website for Bali Guides Adventure, designed and built with Laravel and Vite to present destinations, activities and tour packages.',
         ],
         [
             'title' => 'Hima by Menzel',
@@ -109,6 +119,8 @@ return [
             ],
             'overview' => 'A website for Hima by Menzel, a cafe in Kintamani overlooking Lake Batur and Mount Batur. The site presents the cafe as a calm, scenic place to stop, eat, and unwind, with the highland view as the centerpiece of the experience.',
             'result' => 'The challenge was to translate the atmosphere of a view-driven highland cafe into a clear and welcoming digital experience. The approach focused on large imagery, a warm and relaxed visual tone, organized menu and information sections, and a responsive layout that works well on mobile, where most visitors check a cafe before arriving. The result is a clean, inviting website that helps visitors discover Hima by Menzel and plan their visit.',
+            'seo_title' => 'Hima by Menzel — Cafe Website in Kintamani, Bali',
+            'seo_description' => 'Cafe website for Hima by Menzel in Kintamani, overlooking Lake Batur, designed and built with Laravel and Vite for a responsive, view-led experience.',
         ],
         [
             'title' => 'Nims Hotel Seminyak',
@@ -127,6 +139,8 @@ return [
             ],
             'overview' => 'A hotel website developed to showcase Nims Hotel Seminyak’s accommodation, rooftop infinity pool, dining experiences, and meeting facilities. The website aims to establish a strong online presence while presenting the hotel’s blend of colonial elegance and modern comfort to both leisure and business travelers.',
             'result' => 'The main challenge was presenting multiple room categories, hotel facilities, and business amenities within a cohesive and visually appealing interface. The approach involved developing custom page layouts, structured accommodation sections, engaging imagery, and responsive navigation. The result is a modern and functional website that communicates the hotel’s identity while making it easier for visitors to explore rooms, facilities, and available services.',
+            'seo_title' => 'Nims Hotel Seminyak — Hotel & Accommodation Website',
+            'seo_description' => 'Hotel website for Nims Hotel Seminyak, designed and built with Laravel and Vite to present rooms, a rooftop infinity pool, dining and meeting facilities.',
         ],
         [
             'title' => 'Kailash Suites',
@@ -145,6 +159,8 @@ return [
             ],
             'overview' => 'A boutique accommodation website created to showcase Kailash Suites comfortable suites, tropical garden surroundings, and relaxing stay experiences in Ubud. The website aims to communicate the property’s balance of modern comfort and natural Balinese charm while encouraging direct booking inquiries.',
             'result' => 'The challenge was to translate the property’s peaceful atmosphere and tropical character into a visually engaging online experience. The development focused on minimalist layouts, nature-inspired visuals, clear room presentations, and accessible information about facilities and guest services. The result is a clean and responsive website that reflects the property’s identity and provides a smooth browsing experience for prospective guests.',
+            'seo_title' => 'Kailash Suites — Boutique Suites Website in Kemenuh, Bali',
+            'seo_description' => 'Boutique accommodation website for Kailash Suites in Kemenuh, Bali, designed and built with Laravel and Vite to showcase its suites and tropical garden.',
         ],
     ]
 ];
