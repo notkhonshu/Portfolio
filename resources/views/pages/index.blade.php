@@ -30,8 +30,6 @@
         ])
     @endunless
 
-    @include('components.sections.part2')
-
     @unless ($isAbout)
         @include('components.sections.part2', ['projects' => $projects])
     @endunless
