@@ -33,7 +33,7 @@
 
                 <div class="mt-section grid gap-12 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-16">
                     <figure class="sm:sticky sm:top-6 sm:self-start">
-                        <div class="aspect-3/4 overflow-hidden rounded-t-full rounded-b-card bg-brand-100">
+                        <div class="aspect-3/4 overflow-hidden rounded-b-card bg-brand-100">
                             @if (!empty($section_data['photo']))
                                 <img src="{{ asset($section_data['photo']) }}"
                                      alt="{{ $section_data['photo_alt'] ?? ('Portrait of ' . ($section_data['name'] ?? '')) }}"
@@ -42,7 +42,7 @@
                                      loading="{{ $isAbout ? 'eager' : 'lazy' }}"
                                      @if ($isAbout) fetchpriority="high" @endif
                                      decoding="async"
-                                     class="size-full object-cover object-top">
+                                     class="size-full object-cover object-center">
                             @else
                                 <div aria-hidden="true" class="grid size-full place-items-center font-display text-5xl font-extrabold text-brand-500/40">
                                     {{ mb_strtoupper(mb_substr($section_data['name'] ?? 'A', 0, 1)) }}

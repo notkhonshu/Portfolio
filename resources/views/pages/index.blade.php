@@ -33,7 +33,7 @@
     @include('components.sections.part2')
 
     @unless ($isAbout)
-        @include('components.sections.detail', ['projects' => $projects])
+        @include('components.sections.part2', ['projects' => $projects])
     @endunless
 
     @unless ($isProject)
