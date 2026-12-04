@@ -4,12 +4,13 @@ use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/clear-cache/{key}', function (string $key) {
-    abort_unless(config('app.clear_cache_key') && hash_equals(config('app.clear_cache_key'), $key), 404);
+Route::get('/clear-cache', function () {
+    Artisan::call('config:clear');
+    Artisan::call('cache:clear');
+    Artisan::call('view:clear');
+    Artisan::call('route:clear');
 
-    Artisan::call('optimize:clear');
-
-    return response('Cache cleared.', 200);
+    return "✅ All cache (config, route, view, app) has been cleared.";
 });
 
 Route::get('/projects/{slug}', fn (string $slug) => redirect()->route('projects.show', $slug, 301))
