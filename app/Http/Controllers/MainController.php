@@ -98,7 +98,7 @@ class MainController extends Controller
 
     private function aboutTitle(): string
     {
-        return 'About Me — Web Developer in ' . config('metadata.region', 'Bali') . ' | ' . config('metadata.author');
+        return 'About Me — Web Developer in ' . config('metadata.region', 'Bali');
     }
 
     private function aboutImage(): string
